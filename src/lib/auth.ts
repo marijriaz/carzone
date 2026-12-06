@@ -13,24 +13,26 @@ import {
 export const auth = betterAuth({
   database: db,
 
-  baseURL: {
-    allowedHosts: [
-      "carzone-ochre.vercel.app",
-      "carzone-*-marijiaz.vercel.app",
-      "localhost:3000",
-      "localhost:3001",
-    ],
-    protocol:
-      process.env.NODE_ENV === "development" ? "http" : "https",
-    fallback: "https://carzone-ochre.vercel.app",
-  },
-
-  trustedOrigins: [
-    "http://localhost:3000",
-    "http://localhost:3001",
-    "https://carzone-ochre.vercel.app",
-    "https://carzone-*-marijiaz.vercel.app",
+  
+baseURL: {
+  allowedHosts: [
+    "carzone-ochre.vercel.app",
+    "carzone-*-marijriaz.vercel.app",
+    "localhost:3000",
+    "localhost:3001",
   ],
+  protocol:
+    process.env.NODE_ENV === "development" ? "http" : "https",
+  fallback: "https://carzone-ochre.vercel.app",
+},
+
+trustedOrigins: [
+  "http://localhost:3000",
+  "http://localhost:3001",
+  "https://carzone-ochre.vercel.app",
+  "https://carzone-*-marijriaz.vercel.app",
+],
+
 
   emailAndPassword: {
     enabled: true,
