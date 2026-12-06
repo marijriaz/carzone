@@ -11,8 +11,20 @@ import {
 } from "@/lib/permission";
 
 import { dash } from "@better-auth/infra";
+
 export const auth = betterAuth({
   database: db,
+
+  // Production authentication URL
+  baseURL:
+    process.env.BETTER_AUTH_URL ||
+    "https://carzone-ochre.vercel.app",
+
+  // Allow local and deployed website origins
+  trustedOrigins: [
+    "http://localhost:3000",
+    "https://carzone-mc20fsiff-marijiaz.vercel.app",
+  ],
 
   emailAndPassword: {
     enabled: true,
@@ -24,11 +36,6 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,
   },
-
-  trustedOrigins: [
-    "http://localhost:3000",
-    "http://localhost:3001",
-  ],
 
   plugins: [
     adminPlugin({
@@ -45,5 +52,3 @@ export const auth = betterAuth({
     }),
   ],
 });
-
-
