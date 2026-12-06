@@ -23,6 +23,7 @@ export const auth = betterAuth({
   // Allow local and deployed website origins
   trustedOrigins: [
     "https://carzone-ochre.vercel.app",
+    "https://carzone-mc20fsiff-marijriaz.vercel.app",
     "https://carzone-mc20fsiff-marijiaz.vercel.app",
   ],
 
