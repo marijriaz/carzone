@@ -15,16 +15,24 @@ import { dash } from "@better-auth/infra";
 export const auth = betterAuth({
   database: db,
 
-  // Production authentication URL
-  baseURL:
-    process.env.BETTER_AUTH_URL ||
-    "https://carzone-ochre.vercel.app",
+  // Automatically recognize approved Vercel deployment URLs.
+  baseURL: {
+    allowedHosts: [
+      "carzone-ochre.vercel.app",
+      "carzone-*-marijiaz.vercel.app",
+      "localhost:3000",
+      "localhost:3001",
+    ],
+    protocol:
+      process.env.NODE_ENV === "development" ? "http" : "https",
+    fallback: "https://carzone-ochre.vercel.app",
+  },
 
-  // Allow local and deployed website origins
+  // Local development origins.
+  // Allowed Vercel hosts are also trusted through allowedHosts.
   trustedOrigins: [
-    "https://carzone-ochre.vercel.app",
-    "https://carzone-mc20fsiff-marijriaz.vercel.app",
-    "https://carzone-mc20fsiff-marijiaz.vercel.app",
+    "http://localhost:3000",
+    "http://localhost:3001",
   ],
 
   emailAndPassword: {
