@@ -1,0 +1,259 @@
+
+/* CARZONE ADMIN PORTAL THEME */
+
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  background: #FFF8F2;
+  color: #39302B;
+}
+
+.admin-sidebar {
+  background: #FCE5D3;
+  border-right: 1px solid #F1D5C2;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.admin-brand {
+  padding: 0 10px 30px;
+}
+
+.admin-brand h2 {
+  font-size: 27px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.admin-brand span {
+  color: #F97316;
+}
+
+.admin-brand p {
+  color: #76645A;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-top: 7px;
+}
+
+.admin-menu-title {
+  color: #927968;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding-left: 12px;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  color: #514138;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.admin-nav-link:hover {
+  background: #FAD3B6;
+}
+
+.admin-nav-link.active {
+  background: #F97316;
+  color: white;
+  font-weight: 700;
+}
+
+.admin-logout {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #EBC8AE;
+}
+
+.admin-logout button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #E7B99B;
+  background: transparent;
+  color: #39302B;
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-logout button:hover {
+  background: #FAD3B6;
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+.admin-topbar {
+  min-height: 76px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F1E5DC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+}
+
+.admin-topbar h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.admin-topbar p {
+  font-size: 12px;
+  color: #927968;
+  margin: 5px 0 0;
+}
+
+.admin-role {
+  background: #FCE5D3;
+  color: #C65B19;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-content {
+  padding: 30px;
+}
+
+.admin-heading {
+  margin-bottom: 28px;
+}
+
+.admin-heading .eyebrow {
+  color: #F97316;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.admin-heading h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.admin-heading p {
+  color: #76645A;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-stat-card {
+  background: white;
+  border: 1px solid #F1E5DC;
+  border-radius: 14px;
+  padding: 23px;
+  box-shadow: 0 3px 12px rgba(80, 45, 20, 0.04);
+}
+
+.admin-stat-card .stat-icon {
+  font-size: 25px;
+}
+
+.admin-stat-card h3 {
+  font-size: 14px;
+  color: #76645A;
+  margin: 15px 0 10px;
+}
+
+.admin-stat-card strong {
+  font-size: 30px;
+  color: #39302B;
+}
+
+.admin-stat-card p {
+  color: #C65B19;
+  font-size: 13px;
+}
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+}
+
+@media (max-width: 1100px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .admin-brand {
+    padding-bottom: 15px;
+  }
+
+  .admin-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-logout {
+    margin-top: 18px;
+  }
+
+  .admin-topbar {
+    padding: 15px;
+  }
+
+  .admin-content {
+    padding: 18px;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hide public website header on ALL admin pages */
+body:has(.admin-shell) header,
+body:has(.admin-shell) .site-header,
+body:has(.admin-shell) .public-header,
+body:has(.admin-shell) .navbar,
+body:has(.admin-shell) .main-header {
+  display: none !important;
+}
+
+/* Admin portal should start from the top */
+body:has(.admin-shell) {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+body:has(.admin-shell) .admin-shell {
+  min-height: 100vh;
+}
+
