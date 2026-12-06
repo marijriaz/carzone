@@ -10,12 +10,9 @@ import {
   customerRole,
 } from "@/lib/permission";
 
-import { dash } from "@better-auth/infra";
-
 export const auth = betterAuth({
   database: db,
 
-  // Automatically recognize approved Vercel deployment URLs.
   baseURL: {
     allowedHosts: [
       "carzone-ochre.vercel.app",
@@ -28,11 +25,11 @@ export const auth = betterAuth({
     fallback: "https://carzone-ochre.vercel.app",
   },
 
-  // Local development origins.
-  // Allowed Vercel hosts are also trusted through allowedHosts.
   trustedOrigins: [
     "http://localhost:3000",
     "http://localhost:3001",
+    "https://carzone-ochre.vercel.app",
+    "https://carzone-*-marijiaz.vercel.app",
   ],
 
   emailAndPassword: {
